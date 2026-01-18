@@ -1,0 +1,220 @@
+* {
+    box-sizing: border-box;
+}
+
+@keyframes shown {
+    0% {
+        opacity: 0;
+        scale: 2;
+        rotate: 0;
+    }
+    5% {
+        opacity: 1;
+        scale: 2;
+        rotate: 0;
+    }
+
+    10% {
+        scale: 1;
+    }
+    11% {
+        scale: 1.2;
+        rotate: 2deg;
+    }
+    12% {
+        scale: 1;
+    }
+
+    13% {
+        scale: 0.8;
+        rotate: 0;
+    }
+    14% {
+        scale: 1;
+    }
+    15% {
+        scale: 1.2;
+    }
+    16% {
+        scale: 1;
+    }
+
+    17% {
+        scale: 0.8;
+    }
+
+    18% {
+        scale: 1;
+    }
+    19% {
+        scale: 1.2;
+    }
+    20% {
+        scale: 1;
+        rotate: 0;
+    }
+
+    100% {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@keyframes inside {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px);
+    }
+
+    16.6666666667% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+
+    33.3333333333% {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+}
+
+body {
+    background-color: #666666;
+}
+
+span {
+    font-weight: 900;
+    color: cadetblue;
+    display: inline-block;
+    position: relative;
+    transform: translateY(-0.8em);
+}
+
+span > i {
+    position: absolute;
+    white-space: nowrap;
+    top: 0;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    flex-wrap: wrap;
+    margin-inline: 3vw;
+    margin-block: 5vw;
+    gap: 3vw;
+}
+
+.container > div {
+    width: 20vw;
+    aspect-ratio: 5/4;
+    background-color: #fdfdcb;
+    box-shadow:
+        inset 0px -37px 39px -14px rgba(0, 0, 0, 0.6),
+        8px 7px 28px 3px rgba(0, 0, 0, 0.52);
+    rotate: -10deg;
+    text-align: center;
+    align-content: space-evenly;
+    transition: scale 150ms linear 0s;
+
+    &:nth-of-type(even) {
+        rotate: 12deg;
+        background-color: #c9f9cb;
+    }
+
+    &:nth-of-type(3n) {
+        rotate: -6deg;
+        background-color: #c9c9f7;
+    }
+
+    &:nth-of-type(5n) {
+        rotate: 23deg;
+        background-color: #f7e0c9;
+    }
+
+    &:nth-of-type(7n) {
+        rotate: 2deg;
+        background-color: #c9f5f7;
+    }
+
+    &:hover {
+        scale: 1.4;
+        z-index: 1;
+    }
+
+    h2 {
+        font-size: 5vw;
+        font-weight: 500;
+    }
+
+    p {
+        font-size: 2vw;
+    }
+}
+
+.pit {
+    opacity: 0;
+    transform-origin: center;
+    pointer-events: none;
+    animation-name: shown;
+    animation-duration: 900ms;
+    animation-timing-function: ease;
+    animation-fill-mode: forwards;
+}
+
+.container .pit:nth-child(1) {
+    animation-delay: 0s;
+}
+.container .pit:nth-child(2) {
+    animation-delay: 0.5s;
+}
+.container .pit:nth-child(3) {
+    animation-delay: 1.5s;
+}
+.container .pit:nth-child(4) {
+    animation-delay: 2s;
+}
+.container .pit:nth-child(5) {
+    animation-delay: 2.5s;
+}
+.container .pit:nth-child(6) {
+    animation-delay: 3s;
+}
+.container .pit:nth-child(7) {
+    animation-delay: 3.5s;
+}
+.container .pit:nth-child(8) {
+    animation-delay: 4s;
+}
+
+#claim {
+    width: 50%;
+    margin-inline: auto;
+    margin-block: 1vw;
+    padding: 3vw;
+    border: 1px solid black;
+    background-color: white;
+}
+
+.insideword {
+    opacity: 0;
+    pointer-events: none;
+    animation-name: inside;
+    animation-duration: 9000ms;
+    animation-timing-function: ease;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+}
+
+.insideword:nth-of-type(1) {
+    animation-delay: 0;
+}
+
+.insideword:nth-of-type(2) {
+    animation-delay: 3000ms;
+}
+
+.insideword:nth-of-type(3) {
+    animation-delay: 6000ms;
+}
